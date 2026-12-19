@@ -53,6 +53,54 @@ This means they don't have access to your data, which is where RAG comes in. You
 
 A lot of metadata, almost all of the non-chunky metadata is metadata that was traditionally stored in a relational database. So one option is to link to where your metadata was stored. Another option that is more popular for RAG applications is to store your metadata directly in the vector store itself. It's easier and faster to store your metadata directly with your vectors and use it for info and filtering that way.
 
+## Vector embeddings for images
+The are two types of image vectors:
+1. Semantic vectors. This describes the meaning of the image. These are the vector embeddings that we typically use when we talk about rag applications. 
+    1.1 Derived from deep learning models. 
+    1.2 Output of second-to-last layer of vision models
+    1.3 Captures what the image means.
+2. Visual/Pixel vectors. This describes what the image look like. This type of vectors are visual or pixel vectors. They are also a long list of numbers (arrays, PyTorch). These vectors capture what the image looks like. 
+    2.1 Vector embeddings in the technical sense
+    2.2 Literal vector of pixel values
+    2.3 Captures what the image looks like
 
+Vision models are just a type of deep neural network. They are deep neural networks that are trained for computer vision tasks, such as classification of images, segmentation, or object detection. 
 
+## Convolutional Neural Network 
+1. Convolutional layer and pooling layer
+2. Convolutional provide context from piece to piece by taking windows of images
+3. Pooling combined context
+
+## Vision transformers
+
+Vision model zeitgeist is vision transformers, derived from the classic transformer model of using an encoder, a decoder, and an attention mechanism on an input sequence, vision transformers takes the inspiration drawn from language and applies it to computer vision. Much like the idea of convolutional filters, vision transformers operate in patches. These patches are N by N squares that each make up a piece of the image. Each of these patches are turned into embeddings. Then these embeddings are put together into the encoder and mixed with the intention mechanism as they are fed into the decoder. 
+
+1. Vision transformers use an ancoder, a decoder, a attention
+2. Turns images into set of "patch embeddings"
+3. The attention mechanism repeatedly transforms vectors of images
+
+## Multimodal AI
+The core idea behind multimodal AI applications is that they deal with multiple types of data. The word multimodal comes from multi and modal. Multi meaning many and modal meaning types. Humans have a multimodal interface with the world. Think of the senses. We have sight, hearing, taste, touch, and smell. When it comes to AI, the two modalities that are being emulated the most are closest to sight and hearing. While the term, multimodal, is still a highly debated term, some examples of multimodality can be classically agreed upon by the industry. These examples include images and text, images and audio, and video. Notice that these correspond to the sense I mentioned earlier. Sight and sound. Images and texts might both be related to sight, but machines process these as two different kinds of data. While some examples of multimodal data are easier to relate to the idea of human senses, other more contested examples may not be as easy to relate to the idea of human senses. 
+For example: PDFs and CSVs, texts and tables, and tables and graphs. These examples all fall into the same category for human senses, sight.
+
+Multimodal RAG can be done in two ways, with multimodal models or with multiple models for different data types. 
+Main methods: 
+1. One multimodal embedding model
+2. Multiple embedding models and searche models
+3. Multiple multimodal models 
+
+The canonical way to build a multimodal RAG application is to use a single multimodal model. Multimodal models are models that can handle different types of data. This style of building multimodal RAG has a couple nice advantages. 
+1. You only need one vector store. 
+2. You only need one embedding model. Since you're using the same model, each embedding the model produces will have the same dimensionality, so you can compare embeddings of images and text or whatever types of data you're embedding directly. 
+For example, CLIP will have image and text options.
+
+The multimodal embedding models can embed multiple types of data. Typically, multimodal embedding models will have different functions internally to embed each type of data. This is because embedding each type of data is a different process in and of itself. Sometimes, data requires pre-processing. Often, different parts of the model are trained on and for different types of data. The most common practice for training multimodal embedding models is to train them on pairs of data. Images plus text is the most common pairing of data to train these types of models on. 
+
+## CLIP multimodal embedding model
+
+CLIP stands for Contrastive Language-Image Pretraining. The CLIP model has two encoders, one for encoding images and one for encoding language or text. Since this is an open source model, publicly available on Hugging Face and is also state of the art, this model is the most popular multimodal embedding model to date.
+
+Contrastive: trains both encoders of an image/text to be as closer as possible
+Language-image: accepts both text and image
+Pretraining: pretrained on 400M pairs of images/text
 
